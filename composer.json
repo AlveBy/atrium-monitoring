@@ -21,7 +21,7 @@
     "require": {
         "php": "^8.3",
         "illuminate/support": "^13.0",
-        "alveby/atrium": "^0.4"
+        "alveby/atrium": "^0.5"
     },
     "require-dev": {
         "orchestra/testbench": "^11.0",
@@ -65,7 +65,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "0.4.x-dev"
+            "dev-main": "0.5.x-dev"
         }
     },
     "minimum-stability": "dev",
