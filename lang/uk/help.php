@@ -16,7 +16,7 @@ return [
     'guide' => 'https://atrium.alve-soft.com/docs/monitoring',
 
     'groups' => [
-        'monitoring' => 'Як швидко сайт відповідає і чи відповідає взагалі — заміри на вашому ж сервері.',
+        'site-health' => 'Чи працює сайт як слід і що лагодити, якщо ні.',
     ],
 
     'pages' => [

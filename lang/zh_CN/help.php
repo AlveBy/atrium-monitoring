@@ -16,7 +16,7 @@ return [
     'guide' => 'https://atrium.alve-soft.com/docs/monitoring',
 
     'groups' => [
-        'monitoring' => '网站响应有多快、是否有响应，在您自己的服务器上测量。',
+        'site-health' => '网站是否正常运行，出问题时该修什么。',
     ],
 
     'pages' => [

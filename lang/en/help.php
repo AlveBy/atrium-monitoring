@@ -14,7 +14,7 @@ return [
     'guide' => 'https://atrium.alve-soft.com/docs/monitoring',
 
     'groups' => [
-        'monitoring' => 'How fast the site answers and whether it answers at all, measured on your own server.',
+        'site-health' => 'Whether the site works as it should, and what to fix when it does not.',
     ],
 
     'pages' => [

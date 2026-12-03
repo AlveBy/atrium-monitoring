@@ -16,7 +16,7 @@ return [
     'guide' => 'https://atrium.alve-soft.com/docs/monitoring',
 
     'groups' => [
-        'monitoring' => 'La rapidité avec laquelle le site répond, et s’il répond tout court, mesurée sur votre propre serveur.',
+        'site-health' => 'Si le site fonctionne comme il faut, et quoi corriger sinon.',
     ],
 
     'pages' => [

@@ -16,7 +16,7 @@ return [
     'guide' => 'https://atrium.alve-soft.com/docs/monitoring',
 
     'groups' => [
-        'monitoring' => 'Sayt qanchalik tez javob beradi va umuman javob beradimi — oʻz serveringizda oʻlchanadi.',
+        'site-health' => 'Sayt kerakli darajada ishlayaptimi va ishlamasa, nimani tuzatish kerak.',
     ],
 
     'pages' => [
