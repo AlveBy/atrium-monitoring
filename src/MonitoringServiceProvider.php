@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Atrium\Monitoring;
 
+use Atrium\Admin\Extensions\Event as CatalogueEvent;
 use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Models\AdminUser;
 use Atrium\Admin\Modules\Modules;
@@ -21,6 +22,7 @@ use Atrium\Monitoring\Buffer\Flusher;
 use Atrium\Monitoring\Collector\CollectMetrics;
 use Atrium\Monitoring\Collector\Recorder;
 use Atrium\Monitoring\Help\SiteSpeed;
+use Atrium\Monitoring\Models\Incident;
 use Atrium\Monitoring\Rum\RumScript;
 use Illuminate\Cache\Events\CacheHit;
 use Illuminate\Cache\Events\CacheMissed;
@@ -76,6 +78,7 @@ final class MonitoringServiceProvider extends ServiceProvider
         $this->registerCollector();
         $this->registerRoutes();
         $this->registerAdmin();
+        $this->registerEvents();
         $this->registerHelper();
         $this->registerTheme();
         $this->registerConsole();
@@ -114,6 +117,29 @@ final class MonitoringServiceProvider extends ServiceProvider
 
             return Menu::add($items);
         });
+    }
+
+    /**
+     * "An address went down" and "came back" in the event catalogue, for
+     * rules, webhooks and notifications.
+     */
+    private function registerEvents(): void
+    {
+        $payload = static fn (Incident $incident): array => [
+            'check' => $incident->check?->name,
+            'url' => $incident->check?->url,
+            'started_at' => $incident->started_at->toIso8601String(),
+            'resolved_at' => $incident->resolved_at?->toIso8601String(),
+            'minutes' => $incident->minutes(),
+            'error' => $incident->last_error,
+        ];
+
+        foreach (['opened', 'resolved'] as $kind) {
+            Hook::register('atrium.events', "monitoring.incident.{$kind}", CatalogueEvent::make("atrium.monitoring.incident.{$kind}")
+                ->label("atrium-monitoring::monitoring.events.{$kind}")
+                ->subject(Incident::class)
+                ->payload($payload));
+        }
     }
 
     /**

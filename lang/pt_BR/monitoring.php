@@ -161,6 +161,10 @@ return [
         'ms' => ':value ms',
         's' => ':value s',
     ],
+    'events' => [
+        'opened' => 'Um endereço parou de responder',
+        'resolved' => 'Um endereço voltou a responder',
+    ],
     'permissions' => [
         'view' => 'Ver relatórios de velocidade e disponibilidade',
     ],

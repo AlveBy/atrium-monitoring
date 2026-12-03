@@ -161,6 +161,10 @@ return [
         'ms' => ':value ms',
         's' => ':value sn',
     ],
+    'events' => [
+        'opened' => 'Bir adres yanıt vermeyi bıraktı',
+        'resolved' => 'Bir adres yeniden yanıt veriyor',
+    ],
     'permissions' => [
         'view' => 'Hız ve erişilebilirlik raporlarını görüntüleme',
     ],

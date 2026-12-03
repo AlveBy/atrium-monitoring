@@ -161,6 +161,10 @@ return [
         'ms' => ':value ms',
         's' => ':value s',
     ],
+    'events' => [
+        'opened' => 'An address stopped answering',
+        'resolved' => 'An address answers again',
+    ],
     'permissions' => [
         'view' => 'View speed and uptime reports',
     ],

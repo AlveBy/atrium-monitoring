@@ -161,6 +161,10 @@ return [
         'ms' => ':value ms',
         's' => ':value s',
     ],
+    'events' => [
+        'opened' => 'Manzil javob berishdan to‘xtadi',
+        'resolved' => 'Manzil yana javob bermoqda',
+    ],
     'permissions' => [
         'view' => 'Tezlik va ishlash hisobotlarini koʻrish',
     ],

@@ -161,6 +161,10 @@ return [
         'ms' => ':value毫秒',
         's' => ':value秒',
     ],
+    'events' => [
+        'opened' => '某个地址不再响应',
+        'resolved' => '某个地址恢复响应',
+    ],
     'permissions' => [
         'view' => '查看速度和可用性报告',
     ],

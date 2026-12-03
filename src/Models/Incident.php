@@ -28,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property int $failures
  * @property string|null $last_error
  * @property-read UptimeCheck|null $check
+ * @property-read int|null $site_id
  */
 class Incident extends Model implements Administrable
 {
@@ -53,6 +54,15 @@ class Incident extends Model implements Administrable
     public function check(): BelongsTo
     {
         return $this->belongsTo(UptimeCheck::class, 'check_id');
+    }
+
+    /**
+     * The site of the address, so an event about the incident goes to the
+     * rules of that site.
+     */
+    protected function getSiteIdAttribute(): ?int
+    {
+        return $this->check?->site_id;
     }
 
     /** How long it lasted, or has lasted so far, in whole minutes. */

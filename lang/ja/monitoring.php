@@ -161,6 +161,10 @@ return [
         'ms' => ':valueミリ秒',
         's' => ':value秒',
     ],
+    'events' => [
+        'opened' => 'アドレスが応答しなくなりました',
+        'resolved' => 'アドレスが再び応答しています',
+    ],
     'permissions' => [
         'view' => '速度と稼働状況のレポートを表示',
     ],
