@@ -43,6 +43,7 @@
     },
     "extra": {
         "atrium": {
+            "menu": false,
             "key": "monitoring",
             "title": "atrium-monitoring::monitoring.title",
             "settings": "Atrium\\Monitoring\\MonitoringSettings",
